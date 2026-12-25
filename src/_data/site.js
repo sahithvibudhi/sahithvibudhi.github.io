@@ -22,7 +22,7 @@ export default {
     {
       company: "Dots",
       role: "Founding software engineer",
-      text: "A Y Combinator startup for global payouts. I worked on global coverage, the ledger and crypto rails. I also built the tax module and a self-serve, customizable fraud detection platform.",
+      text: "A Y Combinator startup for global payouts. I worked on global coverage, the ledger and crypto rails. I also built the tax module and a fraud detection platform that lets each customer set its own risk rules and choose which payouts to hold for review.",
     },
     {
       company: "Tesla",
