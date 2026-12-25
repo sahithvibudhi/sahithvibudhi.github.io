@@ -1,0 +1,16 @@
+---
+layout: base.njk
+markdown: true
+---
+<header class="sky phead">{% include "nav.njk" %}
+<h1>{{ title }}</h1>
+<p>{{ description }}</p>
+<p class="when"><time datetime="{{ page.date | day }}">{{ page.date | longDate }}</time>, {{ page.rawInput | minutes }} minute read{% if draft %} (draft, not on the live site){% endif %}</p>
+</header>
+<main id="main" class="page"><article class="prose">{{ content | safe }}</article></main>
+<div class="sea">
+{% set next = collections.posts | after(page.url) %}
+{% if next %}<div class="next"><p class="quiet">Read next</p><a href="{{ next.url }}">{{ next.data.title }}</a></div>{% endif %}
+<div class="end"></div>
+{% include "footer.njk" %}
+</div>

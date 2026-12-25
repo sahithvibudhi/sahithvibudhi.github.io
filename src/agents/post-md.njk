@@ -1,0 +1,9 @@
+---
+pagination: { data: collections.posts, size: 1, alias: p }
+permalink: "{{ p.url | mdUrl }}"
+---
+# {{ p.data.title | safe }}
+
+By [{{ site.name }}]({{ site.url }}/index.md), {{ p.date | day }}
+
+{{ p.rawInput | trim | safe }}

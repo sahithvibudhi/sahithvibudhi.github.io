@@ -1,0 +1,1 @@
+<footer class="foot"><h2 class="sec">Say hello</h2><div class="bar"><div class="links">{% for l in site.links %}<a href="{{ l.url }}" rel="me">{{ l.name }}</a>{% endfor %}</div>{% if markdown %}<div class="links quiet"><a href="{{ page.url | mdUrl }}">Plain text version</a></div>{% endif %}</div></footer>

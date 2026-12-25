@@ -1,0 +1,12 @@
+{%- set me = { "@type": "Person", "@id": site.url + "/#me", name: site.name, url: site.url + "/", jobTitle: site.jobTitle, worksFor: { "@type": "Organization", name: site.employer.name, url: site.employer.url }, sameAs: [site.links[0].url, site.links[1].url, site.links[2].url], description: site.description } %}
+{%- if kind == "home" %}
+{%- set schema = { "@context": "https://schema.org", "@graph": [
+  { "@type": "WebSite", "@id": site.url + "/#site", url: site.url + "/", name: site.name, description: site.description, inLanguage: "en", author: { "@id": site.url + "/#me" } },
+  { "@type": "ProfilePage", url: site.url + "/", name: site.name, mainEntity: { "@id": site.url + "/#me" }, isPartOf: { "@id": site.url + "/#site" } },
+  me ] } %}
+{%- elif kind == "project" %}
+{%- set schema = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: title, description: summary, url: canonical, applicationCategory: "DeveloperApplication", operatingSystem: systems, image: site.url + "/assets/img/" + image + "-1400.webp", license: "https://opensource.org/license/mit", offers: { "@type": "Offer", price: 0, priceCurrency: "USD" }, sameAs: "https://github.com/" + repo, author: me } %}
+{%- elif kind == "post" %}
+{%- set schema = { "@context": "https://schema.org", "@type": "BlogPosting", headline: title, description: description, url: canonical, mainEntityOfPage: canonical, datePublished: page.date | iso, dateModified: (updated or page.date) | iso, image: site.url + "/assets/og.png", author: me } %}
+{%- endif %}
+{% if schema %}<script type="application/ld+json">{{ schema | json | safe }}</script>{% endif %}

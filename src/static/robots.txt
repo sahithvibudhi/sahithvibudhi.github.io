@@ -1,0 +1,6 @@
+# People, search engines and AI agents are all welcome here.
+# Agents: start with https://sahithvibudhi.github.io/llms.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://sahithvibudhi.github.io/sitemap.xml
