@@ -1,0 +1,1 @@
+{% macro shot(name, alt, height, sizes, eager) %}<img src="/assets/img/{{ name }}-1400.webp" srcset="/assets/img/{{ name }}-800.webp 800w, /assets/img/{{ name }}-1400.webp 1400w" sizes="{{ sizes }}" width="1400" height="{{ height }}" alt="{{ alt }}"{% if not eager %} loading="lazy"{% endif %} decoding="async">{% endmacro %}

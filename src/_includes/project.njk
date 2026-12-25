@@ -1,0 +1,30 @@
+---
+layout: base.njk
+markdown: true
+---
+{% from "shot.njk" import shot %}
+<header class="sky phero">{% include "nav.njk" %}
+<h1>{{ title }}</h1>
+<p>{{ lead }}</p>
+<div class="links">{% if download %}<a class="btn" href="{{ download }}">Download</a>{% endif %}<a href="https://github.com/{{ repo }}">Source on GitHub</a></div>
+{% include "marks/" + mark + ".svg" %}
+</header>
+<div class="sea">
+<main id="main">
+<div class="big shot zoom {{ crop }}">{{ shot(image, imageAlt, imageHeight, "(max-width: 600px) 200vw, 90vw", true) }}</div>
+<div class="doc">
+<div class="facts"><dl>
+{% if stars[repo] >= 50 %}<div><dt>GitHub stars</dt><dd>{{ stars[repo] }}</dd></div>{% endif %}
+<div><dt>Written in</dt><dd>{{ language }}</dd></div>
+{% if systems %}<div><dt>Runs on</dt><dd>{{ systems }}</dd></div>{% endif %}
+<div><dt>License</dt><dd>MIT</dd></div>
+</dl></div>
+<article class="prose">{{ content | safe }}</article>
+</div>
+{% if image2 %}<div class="second shot">{{ shot(image2, image2Alt, image2Height, "90vw") }}</div>{% endif %}
+{% set next = collections.projects | after(page.url) %}
+{% if next %}<div class="next"><p class="quiet">Next project</p><a href="{{ next.url }}">{{ next.data.title }}</a></div>{% endif %}
+<div class="end"></div>
+</main>
+{% include "footer.njk" %}
+</div>

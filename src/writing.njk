@@ -1,0 +1,14 @@
+---
+layout: base.njk
+permalink: "/writing/{% if pagination.pageNumber %}{{ pagination.pageNumber + 1 }}/{% endif %}index.html"
+title: Writing
+description: Articles by Sahith Vibudhi on coding agents, databases and running software.
+# One long page. With no posts there is nothing to paginate, so the page isn't built.
+pagination: { data: collections.posts, size: 1000 }
+---
+<header class="sky phead">{% include "nav.njk" %}
+<h1>Writing</h1>
+<p>Subscribe with the <a href="/feed.xml">feed</a>.</p>
+</header>
+<div class="sea"><main id="main"><ul class="rows posts" style="margin:0;padding-top:48px">{% for p in pagination.items %}<li><a href="{{ p.url }}"><span>{{ p.data.title }}</span><time class="quiet" datetime="{{ p.date | day }}">{{ p.date | longDate }}</time></a></li>{% endfor %}</ul><div class="end"></div></main>
+{% include "footer.njk" %}</div>

@@ -1,0 +1,25 @@
+---
+permalink: /llms.txt
+---
+# {{ site.name }}
+
+> {{ site.description | safe }}
+
+Every page has a Markdown copy: swap the trailing slash for `.md`, such as `/projects/vibetree.md`.
+
+## About
+
+- [Home]({{ site.url }}/index.md): who {{ site.name }} is, projects, work history and links
+
+## Projects
+
+{% for p in collections.projects %}- [{{ p.data.title }}]({{ p.url | mdUrl | abs(site.url) }}): {{ p.data.summary | safe }}
+{% endfor %}
+{% if collections.posts.length %}## Writing
+
+{% for p in collections.posts %}- [{{ p.data.title | safe }}]({{ p.url | mdUrl | abs(site.url) }}): {{ p.data.description | safe }}
+{% endfor %}
+{% endif %}## Optional
+
+- [Projects as JSON]({{ site.url }}/projects.json): names, descriptions, repositories and licenses
+- [Feed]({{ site.url }}/feed.xml): new writing, in full

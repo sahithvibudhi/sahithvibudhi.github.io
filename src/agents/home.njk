@@ -1,0 +1,23 @@
+---
+permalink: /index.md
+---
+# {{ site.name }}
+
+{{ site.intro | safe }} {{ site.introMore }}
+
+## Projects
+
+{% for p in collections.projects %}- [{{ p.data.title }}]({{ p.url | mdUrl | abs(site.url) }}): {{ p.data.summary | safe }}
+{% endfor %}
+## Work, newest first
+
+{% for j in site.jobs %}- **{{ j.company }}** ({{ j.role }}): {{ j.text | safe }}
+{% endfor %}
+{% if collections.posts.length %}## Writing
+
+{% for p in collections.posts %}- [{{ p.data.title | safe }}]({{ p.url | mdUrl | abs(site.url) }}), {{ p.date | day }}: {{ p.data.description | safe }}
+{% endfor %}
+{% endif %}## Links
+
+{% for l in site.links %}- {{ l.name }}: {{ l.url }}
+{% endfor %}

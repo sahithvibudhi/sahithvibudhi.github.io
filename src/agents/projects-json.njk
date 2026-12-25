@@ -1,0 +1,5 @@
+---
+permalink: /projects.json
+---
+[{% for p in collections.projects %}{{ { name: p.data.title, description: p.data.summary, url: p.url | abs(site.url), markdown: p.url | mdUrl | abs(site.url), repository: "https://github.com/" + p.data.repo, language: p.data.language, license: "MIT", stars: stars[p.data.repo] } | json | safe }}{% if not loop.last %},
+{% endif %}{% endfor %}]
