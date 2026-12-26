@@ -5,7 +5,7 @@ share: flightdeck
 order: 3
 mark: tower
 crop: f
-summary: Paste a Git repository, get a running app on your own server. One small program with a dashboard, and no Docker.
+summary: Paste a Git repository, get a running app on your own server. Free and open source, with a dashboard and no Docker.
 lead: Run your apps on a small server you own. Paste a repository and Flightdeck builds it, keeps it up and sets up HTTPS, all from one Go binary.
 repo: sahithvibudhi/flightdeck
 website: https://sahithvibudhi.github.io/flightdeck/

@@ -5,9 +5,10 @@ share: datapup
 order: 2
 mark: pup
 crop: d
-summary: A free database app for macOS, Windows and Linux. Ask Biscuit in plain words, and it writes the SQL for PostgreSQL, MySQL, SQLite and more.
+summary: A free, open source database app for macOS, Windows and Linux. Ask Biscuit in plain words, and it writes the SQL for PostgreSQL, MySQL, SQLite and more.
 lead: Ask for what you want in plain words. Biscuit, the assistant in DataPup, looks up your tables and writes the SQL. You decide when to run it.
 repo: DataPupOrg/DataPup
+website: https://datapuporg.github.io/
 download: https://github.com/DataPupOrg/DataPup/releases/latest
 language: TypeScript
 systems: macOS, Windows, Linux

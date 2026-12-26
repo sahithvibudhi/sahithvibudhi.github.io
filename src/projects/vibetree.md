@@ -5,9 +5,10 @@ share: vibetree
 order: 1
 mark: palm
 crop: v
-summary: One screen for all your coding agents. Each task gets its own git worktree, and the ones waiting on you rise to the top.
+summary: A free, open source app that puts all your coding agents on one screen. Each task gets its own git worktree, and the ones waiting on you rise to the top.
 lead: Give each coding agent a task and carry on. VibeTree keeps them all in one list and puts the ones that need you at the top.
 repo: sahithvibudhi/vibe-tree
+website: https://sahithvibudhi.github.io/vibe-tree/
 download: https://github.com/sahithvibudhi/vibe-tree/releases/latest
 language: TypeScript
 systems: macOS, Windows, Linux
