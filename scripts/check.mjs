@@ -10,8 +10,12 @@ const files = readdirSync(root, { recursive: true }).map(String)
   .filter((f) => statSync(path.join(root, f)).isFile());
 const read = (f) => readFileSync(path.join(root, f), "utf8");
 
+// Flightdeck publishes its own site under this address, from its own repository.
+const elsewhere = "/flightdeck/";
+
 function target(url) {
   const [pathname, hash] = url.replace(origin, "").split("#");
+  if (pathname.startsWith(elsewhere)) return null;
   let file = path.join(root, decodeURI(pathname || "/"));
   if (pathname.endsWith("/") || pathname === "") file = path.join(file, "index.html");
   if (!existsSync(file)) return "missing file";

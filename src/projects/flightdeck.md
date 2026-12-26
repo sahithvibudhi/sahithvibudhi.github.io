@@ -6,6 +6,7 @@ crop: f
 summary: Turns a $5 server into your own deploy platform. Paste a repository and it handles the rest, without Docker.
 lead: Run your apps on a small server you own. Paste a repository and Flightdeck builds it, keeps it up and sets up HTTPS, all from one Go binary.
 repo: sahithvibudhi/flightdeck
+homepage: https://sahithvibudhi.github.io/flightdeck/
 language: Go
 systems: Linux
 image: flightdeck-home
@@ -34,7 +35,7 @@ Flightdeck is also an MCP server, so Claude Code or Cursor can put a repository 
 
 ## Install it
 
-You need a Linux server with 512 MB of memory or more. Read the [install script](https://github.com/sahithvibudhi/flightdeck/blob/main/scripts/install.sh) first if you like, then run:
+You need a Linux server with systemd. Flightdeck and its web server use under 100 MB of memory, so size it for your apps. Read the [install script](https://github.com/sahithvibudhi/flightdeck/blob/main/scripts/install.sh) first if you like, then run:
 
 ```sh
 curl -sSL https://raw.githubusercontent.com/sahithvibudhi/flightdeck/main/scripts/install.sh | sudo bash

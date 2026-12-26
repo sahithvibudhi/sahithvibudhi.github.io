@@ -13,7 +13,7 @@ Every page has a Markdown copy: swap the trailing slash for `.md`, such as `/pro
 
 ## Projects
 
-{% for p in collections.projects %}- [{{ p.data.title }}]({{ p.url | mdUrl | abs(site.url) }}): {{ p.data.summary | safe }}
+{% for p in collections.projects %}- [{{ p.data.title }}]({{ p.url | mdUrl | abs(site.url) }}): {{ p.data.summary | safe }}{% if p.data.homepage %} Its own site has an [llms.txt]({{ p.data.homepage }}llms.txt).{% endif %}
 {% endfor %}
 {% if collections.posts.length %}## Writing
 
