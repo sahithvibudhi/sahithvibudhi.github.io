@@ -1,6 +1,7 @@
 export default {
   name: "Sahith Vibudhi",
   url: "https://sahithvibudhi.github.io",
+  analytics: "G-CZK531TQCC", // Google Analytics measurement ID
   description:
     "Sahith Vibudhi works on the connector platform at Replit and makes open source developer tools, including VibeTree, DataPup and Flightdeck.",
   intro:
