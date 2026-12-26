@@ -5,7 +5,7 @@ kind: home
 markdown: true
 ---
 {% from "shot.njk" import shot %}
-{% macro info(p, stars) %}<div class="info"><div class="name">{% include "marks/" + p.data.mark + ".svg" %}<h2><a href="{{ p.url }}" style="text-decoration:none">{{ p.data.title }}</a></h2></div><p>{{ p.data.summary }}</p><div class="more"><a href="{{ p.url }}">See {{ p.data.title }}</a><span class="quiet">{% if stars[p.data.repo] >= 50 %}{{ stars[p.data.repo] }} stars on GitHub{% else %}Open source, written in {{ p.data.language }}{% endif %}</span></div></div>{% endmacro %}
+{% macro info(p, stars) %}<div class="info"><div class="name">{% include "marks/" + p.data.mark + ".svg" %}<h2><a href="{{ p.url }}" style="text-decoration:none">{{ p.data.title }}</a></h2></div><p>{{ p.data.summary }}</p><div class="more"><a href="{{ p.url }}">See {{ p.data.title }}</a>{% if p.data.website %}<a href="{{ p.data.website }}">Visit its website</a>{% endif %}<span class="quiet">{% if stars[p.data.repo] >= 50 %}{{ stars[p.data.repo] }} stars on GitHub{% else %}Open source, written in {{ p.data.language }}{% endif %}</span></div></div>{% endmacro %}
 <header class="sky hero">{% include "nav.njk" %}
 <h1>{{ site.name }}</h1>
 <p>{{ site.intro }}</p>

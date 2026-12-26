@@ -1,5 +1,7 @@
 ---
 title: DataPup
+tagline: free AI database client
+share: datapup
 order: 2
 mark: pup
 crop: d

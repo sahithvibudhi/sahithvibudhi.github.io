@@ -1,5 +1,7 @@
 ---
 title: VibeTree
+tagline: run coding agents in parallel
+share: vibetree
 order: 1
 mark: palm
 crop: v
