@@ -9,6 +9,8 @@ const fail = (file, what) => problems.push(`${file}: ${what}`);
 const files = readdirSync(root, { recursive: true }).map(String)
   .filter((f) => statSync(path.join(root, f)).isFile());
 const read = (f) => readFileSync(path.join(root, f), "utf8");
+const entities = { "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&amp;": "&" };
+const unescape = (text) => text.replace(/&(?:lt|gt|quot|#39|amp);/g, (e) => entities[e]);
 
 function target(url) {
   const [pathname, hash] = url.replace(origin, "").split("#");
@@ -48,9 +50,10 @@ for (const f of pages) {
 }
 
 for (const f of files.filter((f) => /\.(md|txt|xml)$/.test(f) && !f.includes("OFL"))) {
-  const text = read(f);
+  // The feed carries each article as escaped HTML, so check what a reader decodes.
+  const text = f.endsWith(".xml") ? unescape(read(f)) : read(f);
   if (/undefined|\{\{|\{%|&#39;|&amp;amp;/.test(text)) fail(f, "looks badly rendered");
-  for (const [u] of text.matchAll(/https:\/\/sahithvibudhi\.github\.io[^\s<>")\]]*/g)) {
+  for (const [u] of text.matchAll(/https:\/\/sahithvibudhi\.github\.io(?:[^\s<>")\]]*[^\s<>")\].,])?/g)) {
     const why = target(u); if (why) fail(f, `${u}: ${why}`);
   }
 }
