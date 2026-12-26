@@ -3,19 +3,26 @@ title: Flightdeck
 order: 3
 mark: tower
 crop: f
-summary: Turns a $5 server into your own deploy platform. Push your code and it handles the rest, without Docker.
-lead: Run your apps on a small server you own. Flightdeck builds them, keeps them up and sets up HTTPS, all from one Go binary.
+summary: Turns a $5 server into your own deploy platform. Paste a repository and it handles the rest, without Docker.
+lead: Run your apps on a small server you own. Paste a repository and Flightdeck builds it, keeps it up and sets up HTTPS, all from one Go binary.
 repo: sahithvibudhi/flightdeck
 language: Go
 systems: Linux
-image: flightdeck-dashboard
-imageAlt: The Flightdeck dashboard, with server load at the top and three apps below
+image: flightdeck-home
+imageAlt: Flightdeck says all clear under a blue sky, with five apps standing on the horizon as small windows
 imageHeight: 875
+image2: flightdeck-down
+image2Alt: The sky is red because an app is down. Flightdeck shows the error from its log and a field for the missing variable
+image2Height: 875
 ---
 
-## Push to deploy
+## Paste a repository
 
-Connect a GitHub repository and every push pulls, builds and restarts the app. You can also upload a zip or point it at a folder on the server.
+Flightdeck reads the code, works out how to build and run it, and gives it a working address before you touch DNS. After that, every push can deploy. You can also upload a zip or point it at a folder on the server.
+
+## See what needs you
+
+Every app is a window onto its real page, and the horizon is the server’s last hour. The sky stays calm until visitors can’t reach an app. Then it turns red, and the page shows what the log says and how to fix it.
 
 ## No gap between versions
 
@@ -23,7 +30,7 @@ Give an app a health check and the new version has to pass it before traffic mov
 
 ## Let an agent run it
 
-Flightdeck is also an MCP server, so Claude Code or Cursor can deploy, read the logs and roll back for you.
+Flightdeck is also an MCP server, so Claude Code or Cursor can put a repository online, find out why an app is down and roll back for you.
 
 ## Install it
 
@@ -33,4 +40,4 @@ You need a Linux server with 512 MB of memory or more. Read the [install script]
 curl -sSL https://raw.githubusercontent.com/sahithvibudhi/flightdeck/main/scripts/install.sh | sudo bash
 ```
 
-Open port 3000 on your server and enter the setup code that the installer prints. Flightdeck is MIT licensed.
+Open port 3000 on your server, follow the link the installer prints and pick a password. Flightdeck is MIT licensed.
