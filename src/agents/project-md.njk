@@ -7,7 +7,8 @@ permalink: "{{ p.url | mdUrl }}"
 {{ p.data.lead | safe }}
 
 - Source: https://github.com/{{ p.data.repo }}
-{% if p.data.download %}- Download: {{ p.data.download }}
+{% if p.data.website %}- Website: {{ p.data.website }}
+{% endif %}{% if p.data.download %}- Download: {{ p.data.download }}
 {% endif %}- Written in: {{ p.data.language }}
 - License: MIT
 - By: [{{ site.name }}]({{ site.url }}/index.md)

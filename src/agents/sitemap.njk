@@ -5,6 +5,7 @@ permalink: /sitemap.xml
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>{{ site.url }}/</loc></url>
 {% for p in collections.projects %}<url><loc>{{ p.url | abs(site.url) }}</loc></url>
-{% endfor %}{% if collections.posts.length %}<url><loc>{{ site.url }}/writing/</loc></url>
+{% if p.data.website and p.data.website.startsWith(site.url) %}<url><loc>{{ p.data.website }}</loc></url>
+{% endif %}{% endfor %}{% if collections.posts.length %}<url><loc>{{ site.url }}/writing/</loc></url>
 {% endif %}{% for p in collections.posts %}<url><loc>{{ p.url | abs(site.url) }}</loc><lastmod>{{ (p.data.updated or p.date) | day }}</lastmod></url>
 {% endfor %}</urlset>

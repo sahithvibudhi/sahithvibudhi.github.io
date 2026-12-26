@@ -29,14 +29,14 @@ Remove `draft: true` to publish it. The Writing section and its menu link appear
 ## Change the rest
 
 - **Intro, work history and links:** `src/_data/site.js`
-- **Projects:** one file each in `src/projects`
+- **Projects:** one file each in `src/projects`. `tagline` goes in the search title, `website` links the project's own site, and `share: name` uses `src/assets/og-name.png` (1200 by 630) as the share image
 - **Look:** `src/_includes/style.css`
 
 GitHub star counts are read on every build, and the site rebuilds each Monday to keep them fresh.
 
 ## For search engines and agents
 
-Every page has a Markdown copy at the same address ending in `.md`. There's also `/llms.txt`, `/projects.json`, `/feed.xml` and `/sitemap.xml`.
+Every page has a Markdown copy at the same address ending in `.md`. There's also `/llms.txt`, `/llms-full.txt` (the whole site in one file), `/projects.json`, `/feed.xml` and `/sitemap.xml`.
 
 ## Publishing
 
