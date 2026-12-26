@@ -2,7 +2,6 @@
 title: How to run coding agents in parallel with git worktrees
 description: Give each coding agent its own git worktree and its own port, so they stop editing the same files and testing each other’s work.
 date: 2026-12-26
-draft: true
 ---
 
 Two agents in one folder will sooner or later edit the same file. Git already has the fix, and it is older than any of the agents.

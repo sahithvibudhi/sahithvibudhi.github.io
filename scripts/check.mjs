@@ -14,7 +14,7 @@ const unescape = (text) => text.replace(/&(?:lt|gt|quot|#39|amp);/g, (e) => enti
 
 function target(url) {
   const [pathname, hash] = url.replace(origin, "").split("#");
-  if (pathname.startsWith("/flightdeck/")) return null; // published from its own repository
+  if (/^\/(flightdeck|vibe-tree)\//.test(pathname)) return null; // published from their own repositories
   let file = path.join(root, decodeURI(pathname || "/"));
   if (pathname.endsWith("/") || pathname === "") file = path.join(file, "index.html");
   if (!existsSync(file)) return "missing file";
