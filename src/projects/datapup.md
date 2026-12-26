@@ -5,26 +5,29 @@ share: datapup
 order: 2
 mark: pup
 crop: d
-summary: A free database client with an assistant that writes the SQL. For PostgreSQL, MySQL, ClickHouse and more.
-lead: Ask for what you want in plain words. DataPup reads your tables, writes the SQL and lets you run it.
+summary: A free database app for macOS, Windows and Linux. Ask Biscuit in plain words, and it writes the SQL for PostgreSQL, MySQL, SQLite and more.
+lead: Ask for what you want in plain words. Biscuit, the assistant in DataPup, looks up your tables and writes the SQL. You decide when to run it.
 repo: DataPupOrg/DataPup
-download: https://github.com/DataPupOrg/DataPup/releases
+download: https://github.com/DataPupOrg/DataPup/releases/latest
 language: TypeScript
-image: datapup-assistant
-imageAlt: DataPup’s assistant writing a SQL query to find the user with the most posts, with the result below
-imageHeight: 768
-image2: datapup-query
-image2Alt: A table of comments in DataPup, filtered by score and text
-image2Height: 788
+systems: macOS, Windows, Linux
+image: datapup-biscuit
+imageAlt: A bakery’s database in DataPup. Biscuit has answered which products earned the most this year with a SQL query, and the results are below it.
+imageHeight: 930
+image2: datapup-table
+image2Alt: The bakery’s products table in DataPup’s dark theme, next to a new chat with Biscuit
+image2Height: 930
 ---
 
 ## Ask, then run
 
-The assistant looks at your schema before it writes a query. You see the SQL first, and one click runs it.
+Biscuit knows your tables and columns before it writes a query. You see the SQL first, and one click runs it. If the query fails, Biscuit offers a fix.
 
-## Filter without SQL
+It uses your own API key for OpenAI, Claude, Gemini or OpenRouter. The provider gets your conversation and the names and types of your columns, but no rows unless you turn on row sharing.
 
-Open a table and narrow it down by column. Results export to CSV or JSON.
+## Browse and edit without SQL
+
+Open a table to filter, sort and change rows in place. Results export to CSV or JSON. A read-only connection refuses every write.
 
 ## One client for most databases
 
@@ -32,7 +35,7 @@ DataPup connects to PostgreSQL, MySQL, MariaDB and ClickHouse, and opens SQLite 
 
 ## Get it
 
-Take a build from the [releases page](https://github.com/DataPupOrg/DataPup/releases), or run it from source with Node.js 18 or later:
+[Download the latest version](https://github.com/DataPupOrg/DataPup/releases/latest) for macOS, Windows or Linux. To run it from source, you need Node.js 22.12 or later:
 
 ```sh
 git clone https://github.com/DataPupOrg/DataPup.git
