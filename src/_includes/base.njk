@@ -32,7 +32,7 @@
 <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>{% include "style.css" %}</style>
 {% include "schema.njk" %}
-</head>
+{% include "analytics.njk" %}</head>
 <body{% if kind %} class="{{ kind }}"{% endif %}>
 <a class="skip" href="#main">Skip to content</a>
 {{ content | safe }}
