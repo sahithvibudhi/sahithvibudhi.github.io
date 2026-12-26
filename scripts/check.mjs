@@ -12,6 +12,7 @@ const read = (f) => readFileSync(path.join(root, f), "utf8");
 
 function target(url) {
   const [pathname, hash] = url.replace(origin, "").split("#");
+  if (pathname.startsWith("/flightdeck/")) return null; // published from its own repository
   let file = path.join(root, decodeURI(pathname || "/"));
   if (pathname.endsWith("/") || pathname === "") file = path.join(file, "index.html");
   if (!existsSync(file)) return "missing file";
@@ -54,7 +55,7 @@ for (const f of files.filter((f) => /\.(md|txt|xml)$/.test(f) && !f.includes("OF
   }
 }
 for (const p of JSON.parse(read("projects.json"))) if (target(p.url) || target(p.markdown)) fail("projects.json", p.name);
-for (const needed of ["llms.txt", "index.md", "robots.txt", "sitemap.xml", "feed.xml", "404.html"])
+for (const needed of ["llms.txt", "llms-full.txt", "index.md", "robots.txt", "sitemap.xml", "feed.xml", "404.html"])
   if (!existsSync(path.join(root, needed))) fail(needed, "not built");
 
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }

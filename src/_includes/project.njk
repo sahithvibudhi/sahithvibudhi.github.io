@@ -6,7 +6,7 @@ markdown: true
 <header class="sky phero">{% include "nav.njk" %}
 <h1>{{ title }}</h1>
 <p>{{ lead }}</p>
-<div class="links">{% if download %}<a class="btn" href="{{ download }}">Download</a>{% endif %}<a href="https://github.com/{{ repo }}">Source on GitHub</a></div>
+<div class="links">{% if website %}<a class="btn" href="{{ website }}">Visit the website</a>{% endif %}{% if download %}<a{% if not website %} class="btn"{% endif %} href="{{ download }}">Download</a>{% endif %}<a href="https://github.com/{{ repo }}">Source on GitHub</a></div>
 {% include "marks/" + mark + ".svg" %}
 </header>
 <div class="sea">

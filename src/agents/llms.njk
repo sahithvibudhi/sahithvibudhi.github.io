@@ -7,13 +7,16 @@ permalink: /llms.txt
 
 Every page has a Markdown copy: swap the trailing slash for `.md`, such as `/projects/vibetree.md`.
 
+To read the whole site in one request, use [llms-full.txt]({{ site.url }}/llms-full.txt).
+
 ## About
 
 - [Home]({{ site.url }}/index.md): who {{ site.name }} is, projects, work history and links
-
+{% for l in site.links %}- [{{ l.name }}]({{ l.url }}): {{ site.name }} on {{ l.name }}
+{% endfor %}
 ## Projects
 
-{% for p in collections.projects %}- [{{ p.data.title }}]({{ p.url | mdUrl | abs(site.url) }}): {{ p.data.summary | safe }}
+{% for p in collections.projects %}- [{{ p.data.title }}]({{ p.url | mdUrl | abs(site.url) }}): {{ p.data.summary | safe }} Source: https://github.com/{{ p.data.repo }}{% if p.data.website %} Website: {{ p.data.website }}{% endif %}
 {% endfor %}
 {% if collections.posts.length %}## Writing
 

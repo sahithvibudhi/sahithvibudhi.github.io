@@ -1,0 +1,38 @@
+---
+permalink: /llms-full.txt
+---
+# {{ site.name }}
+
+> {{ site.description | safe }}
+
+{{ site.intro | safe }} {{ site.introMore }}
+
+{% for l in site.links %}- {{ l.name }}: {{ l.url }}
+{% endfor %}
+## Work, newest first
+
+{% for j in site.jobs %}- **{{ j.company }}** ({{ j.role }}): {{ j.text | safe }}
+{% endfor %}
+{% for p in collections.projects %}---
+
+# {{ p.data.title }}
+
+{{ p.data.lead | safe }}
+
+- Page: {{ p.url | abs(site.url) }}
+- Source: https://github.com/{{ p.data.repo }}
+{% if p.data.website %}- Website: {{ p.data.website }}
+{% endif %}{% if p.data.download %}- Download: {{ p.data.download }}
+{% endif %}- License: MIT
+
+{{ p.rawInput | trim | safe }}
+
+{% endfor %}{% for p in collections.posts %}---
+
+# {{ p.data.title | safe }}
+
+{{ p.url | abs(site.url) }}, {{ p.date | day }}
+
+{{ p.rawInput | trim | safe }}
+
+{% endfor %}
